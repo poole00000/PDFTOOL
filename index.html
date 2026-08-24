@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>RAC OPSPEC CONVERTER // KEYBOARD TERMINAL 1985</title>
+  <meta name="description" content="Keyboard-only RAC OpsSpecs PDF Portfolio converter. Runs locally in the browser and preserves visible signature appearances." />
+  <link rel="stylesheet" href="styles.css?v=1985-kbd-1" />
+</head>
+<body>
+  <main id="terminal" class="terminal" aria-label="RAC OpsSpec Converter keyboard terminal">
+    <pre class="boot" aria-hidden="true">RAC DATA SYSTEMS, INC.
+OPERATIONS SOFTWARE DIVISION
+
+RAC-OS 1.04             640K RAM SYSTEM
+(C) 1985 RELIANT AIR CHARTER
+
+DEVICE 00: VIDEO TERMINAL ........ READY
+DEVICE 01: DISK INTERFACE ........ READY
+DEVICE 02: PDF CONVERSION UNIT ... READY
+DEVICE 03: POINTING DEVICE ....... NOT INSTALLED
+
+LOADING OPSPEC.EXE ................................ OK
+</pre>
+
+    <div class="rule">===============================================================================</div>
+    <div class="title">RAC OPSPEC PORTFOLIO CONVERTER  VERSION 1.00</div>
+    <div class="rule">===============================================================================</div>
+
+    <section class="screen-block" id="inputCard">
+      <div class="section-label">SYSTEM STATUS</div>
+      <div class="status-line"><span class="lamp">READY</span> LOCAL PROCESSING ONLY. NO FILES LEAVE THIS COMPUTER.</div>
+      <input id="fileInput" type="file" accept="application/pdf,.pdf" hidden />
+      <div id="dropZone" class="keyboard-panel" tabindex="-1" aria-label="Load PDF Portfolio with keyboard command 1">
+        <div>NO PORTFOLIO CURRENTLY LOADED.</div>
+        <div class="dim">PRESS <b>1</b> TO READ A PDF PORTFOLIO FROM DISK.</div>
+      </div>
+      <button id="chooseButton" type="button" class="hidden-control" tabindex="-1" aria-hidden="true">Select</button>
+      <div id="fileMeta" class="file-meta hidden" aria-live="polite"></div>
+    </section>
+
+    <section class="screen-block hidden" id="reviewCard">
+      <div class="section-label">CURRENT JOB</div>
+      <div id="stats" class="stats"></div>
+
+      <div class="option-table" aria-label="Conversion options">
+        <div>ORDER MODE............. <span id="sortDisplay">OPSPECS SMART ORDER</span></div>
+        <div>OUTPUT QUALITY......... <span id="qualityDisplay">144 DPI / STANDARD</span></div>
+        <div>EMBED SIGNED ORIGINALS. <span id="attachDisplay">YES</span></div>
+      </div>
+
+      <select id="sortMode" class="hidden-control" tabindex="-1" aria-hidden="true">
+        <option value="smart" selected>OPSPECS SMART ORDER</option>
+        <option value="portfolio">PORTFOLIO ATTACHMENT ORDER</option>
+        <option value="name">FILENAME A-Z</option>
+      </select>
+      <select id="qualityMode" class="hidden-control" tabindex="-1" aria-hidden="true">
+        <option value="144" selected>STANDARD / 144 DPI</option>
+        <option value="180">HIGH / 180 DPI</option>
+        <option value="216">VERY HIGH / 216 DPI</option>
+      </select>
+      <input id="attachOriginals" type="checkbox" class="hidden-control" checked tabindex="-1" aria-hidden="true" />
+
+      <div class="section-label top-gap">DIRECTORY OF EMBEDDED PDF FILES <span id="fileCountLabel"></span></div>
+      <ol id="attachmentList" class="file-list"></ol>
+
+      <div class="notice">
+        NOTE: SIGNATURE APPEARANCES ARE RASTERIZED INTO THE COMBINED PAGES. THE ORIGINAL
+        SIGNED COMPONENT PDF FILES CAN ALSO BE EMBEDDED UNCHANGED FOR ACROBAT SIGNATURE
+        VERIFICATION.
+      </div>
+
+      <button id="resetButton" type="button" class="hidden-control" tabindex="-1" aria-hidden="true">Reset</button>
+      <button id="convertButton" type="button" class="hidden-control" tabindex="-1" aria-hidden="true">Convert</button>
+    </section>
+
+    <section class="screen-block hidden" id="progressCard" aria-live="polite">
+      <div class="section-label">PROGRAM EXECUTION</div>
+      <div id="progressTitle">PREPARING CONVERSION...</div>
+      <div class="progress-row">COMPLETE: <span id="percentLabel">0%</span></div>
+      <div class="progress-track" aria-hidden="true"><div id="progressBar" class="progress-bar"></div></div>
+      <div id="progressDetail" class="dim">READING PORTFOLIO ATTACHMENTS.</div>
+      <div id="log" class="log" aria-label="Conversion log"></div>
+    </section>
+
+    <section class="screen-block hidden" id="successCard">
+      <div class="section-label">JOB COMPLETE</div>
+      <div class="ok-line">*** OUTPUT FILE READY ***</div>
+      <div id="successSummary"></div>
+      <div class="dim top-gap">PRESS <b>D</b> TO SAVE THE PDF TO DISK. PRESS <b>N</b> FOR A NEW JOB.</div>
+      <a id="downloadButton" class="hidden-control" tabindex="-1" download="Opspecs_Signed_Single_Document.pdf">Download</a>
+      <button id="convertAnotherButton" type="button" class="hidden-control" tabindex="-1" aria-hidden="true">New Job</button>
+    </section>
+
+    <section class="screen-block hidden" id="errorCard" role="alert">
+      <div class="section-label">SYSTEM ERROR</div>
+      <div class="error-line">*** PROGRAM HALTED ***</div>
+      <div id="errorText"></div>
+      <div class="dim top-gap">PRESS <b>ESC</b> TO RETURN TO THE MAIN MENU.</div>
+      <button id="errorResetButton" type="button" class="hidden-control" tabindex="-1" aria-hidden="true">Reset</button>
+    </section>
+
+    <div class="rule top-gap">-------------------------------------------------------------------------------</div>
+    <section class="commands" aria-label="Keyboard commands">
+      <div><b>1</b> LOAD PORTFOLIO</div>
+      <div><b>2</b> EXECUTE CONVERSION</div>
+      <div><b>O</b> CHANGE ORDER</div>
+      <div><b>Q</b> CHANGE QUALITY</div>
+      <div><b>A</b> TOGGLE ORIGINALS</div>
+      <div><b>D</b> SAVE OUTPUT</div>
+      <div><b>N</b> NEW JOB</div>
+      <div><b>ESC</b> ABORT / RESET</div>
+    </section>
+    <div class="prompt-line"><span>A:\RAC&gt;</span><span id="commandStatus">WAITING FOR KEYBOARD INPUT</span><span class="block-cursor">█</span></div>
+    <div class="footer">POINTING DEVICE DISABLED // KEYBOARD INPUT REQUIRED // CHROME / EDGE / FIREFOX</div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script type="module" src="app.js?v=20260824-kbd-1"></script>
+</body>
+</html>
